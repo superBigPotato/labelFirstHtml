@@ -1,42 +1,613 @@
 #root {
-  max-width: 1280px;
+  margin: 0;
+  padding: 0;
+}
+
+/* 顶部蓝色导航条（源: header.hdv3HeaderDarkBlue / .header-top） */
+.header-bar {
+  background-color: #4e73b7;
+  color: #ffffff;
+  font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* 居中容器（源: .header-top + .container） */
+.header-container {
+  max-width: 1170px;
   margin: 0 auto;
-  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 10px;
+  box-sizing: border-box;
+}
+
+.header-logo {
+  font-weight: 700;
+  font-size: 23px;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 196px;
+  margin-right: 30px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* 搜索输入框容器（相对定位，用于放置图标） */
+.header-search-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 搜索图标定位到输入框内部左侧 */
+.header-search-icon {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: #888888;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 源: .search-input (style) + .header-top input (hd-style) */
+.header-search-input {
+  border: 1px solid #bebebe;
+  outline: none;
+  height: 35px;
+  padding: 1px 6px 1px 35px;
+  font-size: 15px;
+  width: 220px;
+  background: #ffffff;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+.header-search-input:focus {
+  border-color: #2c4b79;
+}
+
+/* 源: .header-top button.search-btn (hd-style) */
+.header-search-button {
+  height: 35px;
+  padding: 1px 15px;
+  font-size: 18px;
+  border: 1px solid #88a4d2;
+  background-color: #ffffff;
+  color: #3d3d3d;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-left: 4px;
+  border-radius: 0;
+}
+
+.header-search-button:hover {
+  background-color: #f0f4fa;
+}
+
+/* 源: .header-tel (style) */
+.header-phone {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  text-decoration: none;
+  margin-right: 23px;
+  margin-left: 23px;
+}
+
+/* 顶部浅灰导航条（源: nav.navbar / .navbar .navbar-nav a） */
+.top-nav {
+  background-color: #f3f6f8;
+  border-top: 1px solid #d2d6da;
+  border-bottom: 1px solid #d2d6da;
+  font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 9px 0;
+}
+
+.top-nav-inner {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.top-nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.top-nav-links a {
+  font-size: 18px;
+  padding: 6px 19px;
+  text-decoration: none;
+  line-height: normal;
+  color: #545454;
+  position: relative;
+  display: block;
+}
+
+.top-nav-links a:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.top-nav-links a:first-of-type {
+  padding-left: 0;
+}
+
+/* 源: .navbar .navbar-nav a:after（竖线分隔），与 pipe 二选一 */
+.top-nav-links a::after {
+  content: '';
+  display: block;
+  background: #afb3b8;
+  width: 1px;
+  height: 18px;
+  position: absolute;
+  right: 0;
+  top: 9px;
+}
+
+.top-nav-links a:last-of-type::after {
+  content: none;
+}
+
+/* 源站用 a::after 竖线，故隐藏 pipe 字符 */
+.top-nav-separator {
+  display: none;
+}
+
+.top-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #999999;
+}
+
+.top-nav-icon-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.top-nav-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* 主体布局（源: .container + .top-container padding-top 40px） */
+.page-wrapper {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 40px 10px 40px;
+  box-sizing: border-box;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  column-gap: 30px;
+  row-gap: 30px;
+}
+
+.main-left {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.main-right {
+  align-self: flex-start;
+}
+
+.section-block {
+  background-color: #ffffff;
+}
+
+.section-border-bottom {
+  border-bottom: 1px solid #d2d6da;
+  padding-bottom: 20px;
+}
+
+.section-border-top {
+  border-top: 1px solid #d2d6da;
+  padding-top: 24px;
+}
+
+/* 源: h2 (hd-style) color #4e73b7；section.testimonails h2 font-size 24px */
+.section-title {
+  color: #4e73b7;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+/* Testimonials 与 Promise 区块微调 */
+.testimonials-wrapper {
+  margin-top: 4px;
+}
+
+/* 源: section.testimonails ... p.feedback font-size 17px line-height 1.75 */
+.testimonial-text {
+  color: #333333;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.testimonial-meta {
+  color: #777777;
+  font-size: 17px;
+}
+
+/* See more testimonials（源: a.see-more font-size 17px） */
+.testimonials-wrapper a {
+  font-size: 17px;
+  color: #4486DE;
+}
+
+.testimonials-wrapper a:hover {
+  color: #4888d1;
+}
+
+.promise-card {
+  background-color: #f3f6f8;
+  border: 1px solid #d2d6da;
+  padding: 20px 22px;
+}
+
+.promise-card-title {
+  font-size: 20px;
+  color: #333333;
+  margin-bottom: 10px;
+}
+
+.promise-card-text {
+  color: #333333;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* FAQs 区块 */
+.faq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.faq-item {
+  border: 1px solid #bbbbbb;
+  margin-bottom: 4px;
+}
+
+/* 源: section.faq-section .faq-bi-title a font-size 17px line-height 1.75 */
+.faq-question-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background-color: #4e73b7;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* 源: .faq-bi-content p font-size 17px line-height 1.75 */
+.faq-answer {
+  padding: 10px 12px;
+  background-color: #ffffff;
+  font-size: 17px;
+  color: #444444;
+  line-height: 1.75;
+}
+
+/* 视频与相关域名/统计区块微调整体文字 */
+.video-caption {
+  margin-top: 8px;
+  color: #333333;
+  font-weight: 500;
+}
+
+/* 源: section.other-domains .domain-row；border #bbbbbb */
+.related-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f3f6f8;
+  border: 1px solid #bbbbbb;
+  padding: 10px 12px;
+}
+
+/* 源: .domain-row a, span.price font-size 17px；链接 #4486DE */
+.related-link {
+  color: #4486DE;
+  font-weight: 500;
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.related-link:hover {
+  color: #4888d1;
+  text-decoration: underline;
+}
+
+.related-price {
+  font-size: 17px;
+  color: #333333;
+  font-weight: 500;
+}
+
+.related-btn {
+  background-color: #2aa527;
+  color: #ffffff;
+  border: none;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.related-btn:hover {
+  background-color: #218838;
+}
+
+.quick-stats-box {
+  background-color: #f3f6f8;
+  border: 1px solid #d2d6da;
+  padding: 16px 18px;
+  font-size: 14px;
+}
+
+/* 源: h1.domain-name (style) color #2aa527 font-size 48px font-weight 500 */
+.domain-title {
+  font-size: 48px;
+  color: #2aa527;
+  font-weight: 500;
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+.domain-price-row {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.domain-price {
+  color: #2aa527;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.domain-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #555555;
+  margin-bottom: 8px;
+}
+
+.domain-meta-separator {
+  color: #b0b0b0;
+}
+
+.domain-question-row {
+  border-top: 1px solid #d2d6da;
+  margin-top: 16px;
+  padding-top: 10px;
+  font-size: 14px;
+  color: #555555;
+}
+
+/* 源: .domain-name .small-text a color #4486DE */
+.domain-question-row a {
+  color: #4486DE;
+  text-decoration: none;
+  border-bottom: 1px solid #4486DE;
+}
+
+.domain-question-row a:hover {
+  border-bottom-color: transparent;
+  opacity: 0.8;
+}
+
+/* 右侧购买卡片布局 */
+.sidebar-wrapper {
+  position: sticky;
+  top: 30px;
+}
+
+/* 源: .ss-block-inner-new border #bbbbbb；.green / .domain-cart .domain-price #2aa527 */
+.purchase-card {
+  background-color: #f3f6f8;
+  border: 1px solid #bbbbbb;
+  padding: 18px 16px;
+}
+
+.purchase-card-title {
+  color: #2aa527;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.purchase-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.purchase-card-price {
+  color: #2aa527;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.purchase-btn {
+  width: 100%;
+  background-color: #2aa527;
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 12px 0;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.purchase-btn:hover {
+  background-color: #218838;
+}
+
+/* 源: .small-or font-size 13px */
+.purchase-or {
+  font-size: 13px;
+  color: #333333;
+  margin: 4px 0 6px;
+}
+
+.purchase-note {
+  font-size: 13px;
+  color: #333333;
+}
+
+/* 源: 链接 #4486DE */
+.purchase-link {
+  font-size: 17px;
+  color: #4486DE;
+  text-decoration: none;
+}
+
+.purchase-link:hover {
+  color: #4888d1;
+  text-decoration: underline;
+}
+
+.purchase-features {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #333333;
+  font-size: 14px;
+}
+
+/* Footer（源: footer#footer background-color #4e73b7） */
+.footer-wrapper {
+  background-color: #4e73b7;
+  color: #ffffff;
+}
+
+.footer-inner {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 40px 10px 30px;
+  box-sizing: border-box;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.footer-column-title {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.footer-link {
+  display: block;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  padding-top: 20px;
+}
+
+.footer-payments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.footer-payment-box {
+  border: 1px solid #ffffff;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.footer-copy {
   text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+/* 响应式调整：小屏幕下改为单列堆叠 */
+@media (max-width: 768px) {
+  .header-container,
+  .top-nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 6px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .header-right {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+  .page-wrapper {
+    padding: 16px 10px 24px;
   }
-}
 
-.card {
-  padding: 2em;
-}
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
 
-.read-the-docs {
-  color: #888;
+  .sidebar-wrapper {
+    position: static;
+    margin-top: 10px;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
