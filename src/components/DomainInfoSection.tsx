@@ -2,8 +2,6 @@ import {
   Heart,
   ChevronRight,
   Play,
-  ChevronDown,
-  ChevronUp,
   Award,
   Rocket,
   ThumbsUp,
@@ -46,8 +44,15 @@ const testimonials = [
 const faqs = [
   {
     question: "How do I transfer to another registrar such as GoDaddy?",
-    answer:
-      "Transferring your domain to another registrar is a straightforward process. After purchase, you will receive detailed instructions on how to initiate the transfer. Typically, you will need to unlock the domain, obtain an authorization code, and then submit a transfer request to your new registrar.",
+    answer: [
+      "Yes, you can transfer your domain to any registrar or hosting company once you have purchased it. Since domain transfers are a manual process, it can take up to 5 days to transfer the domain.",
+      "Domains purchased with payment plans are not eligible to transfer until all payments have been made. Please remember that our 30-day money back guarantee is void once a domain has been transferred.",
+      {
+        text: "For transfer instructions to GoDaddy, please ",
+        link: "click here.",
+        href: "#",
+      },
+    ],
   },
   {
     question: "How do I get the domain after the purchase?",
@@ -109,9 +114,9 @@ function MainContent({
                 }`}
                 onClick={onToggleFavorite}
               />
-              <span className="text-gray-600">Favorite</span>
+              <span className="text-gray-600 text-[17px]">Favorite</span>
               <span className="domain-meta-separator">|</span>
-              <span className="text-gray-600">
+              <span className="text-gray-600 text-[17px]">
                 Hurry, 1 person has it in their cart
               </span>
             </div>
@@ -189,9 +194,7 @@ function MainContent({
                 </p>
               </div>
               <div className="promise-card">
-                <h4 className="promise-card-title">
-                  Safe and secure shopping
-                </h4>
+                <h4 className="promise-card-title">Safe and secure shopping</h4>
                 <p className="promise-card-text">
                   Your online safety and security is our top priority. We
                   understand the importance of protecting your personal
@@ -216,32 +219,55 @@ function MainContent({
               </a>
             </div>
             <div>
-              {faqs.map((faq, index) => (
-                <div key={index} className="faq-item">
-                  <button
-                    onClick={() => onToggleFaq(index)}
-                    className="faq-question-btn"
-                  >
-                    <span className="font-medium pr-4">{faq.question}</span>
-                    {openFaq === index ? (
-                      <ChevronUp className="w-5 h-5 flex-shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-5 h-5 flex-shrink-0" />
-                    )}
-                  </button>
-                  {openFaq === index && (
-                    <div className="faq-answer">
-                      <p>{faq.answer}</p>
+              {faqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div key={index} className="faq-item">
+                    <button
+                      onClick={() => onToggleFaq(index)}
+                      className="faq-question-btn"
+                    >
+                      <span
+                        className={`faq-toggle-icon ${isOpen ? "open" : ""}`}
+                      >
+                        {isOpen ? "−" : "+"}
+                      </span>
+                      <span className="font-medium pr-4">{faq.question}</span>
+                    </button>
+                    <div
+                      className={`faq-answer ${
+                        isOpen ? "faq-answer-open" : "faq-answer-closed"
+                      }`}
+                    >
+                      {Array.isArray(faq.answer) ? (
+                        faq.answer.map((para, i) =>
+                          typeof para === "string" ? (
+                            <p key={i}>{para}</p>
+                          ) : (
+                            <p key={i}>
+                              {para.text}
+                              <a href={para.href} className="faq-answer-link">
+                                {para.link}
+                              </a>
+                            </p>
+                          ),
+                        )
+                      ) : (
+                        <p>{faq.answer}</p>
+                      )}
                     </div>
-                  )}
-                </div>
-              ))}
+                  </div>
+                );
+              })}
             </div>
           </section>
 
           {/* Video Section */}
           <section className="section-block section-border-top">
-            <div className="relative bg-gray-600 aspect-video max-w-lg flex items-center justify-center">
+            <div
+              className="relative bg-gray-600 flex items-center justify-center"
+              style={{ width: 480, height: 270 }}
+            >
               <div className="absolute inset-0 bg-gradient-to-br from-gray-600 to-gray-700 flex items-center justify-center">
                 <span className="text-5xl md:text-6xl font-bold text-white opacity-20">
                   Location Matters
@@ -284,26 +310,28 @@ function MainContent({
           <section className="section-block section-border-top">
             <h3 className="text-2xl section-title mb-4">Quick stats</h3>
             <div className="quick-stats-box">
-              <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-800">Domain length</span>
-                  <span className="text-gray-800 font-medium">
-                    10 characters
-                  </span>
+              <div className="quick-stats-rows">
+                <div className="quick-stats-row">
+                  <span className="quick-stats-label">Domain length</span>
+                  <span className="quick-stats-dots" />
+                  <span className="quick-stats-value">10 characters</span>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-800">Keywords</span>
-                  <a href="#" className="text-blue-600 hover:underline">
+                <div className="quick-stats-row">
+                  <span className="quick-stats-label">Keywords</span>
+                  <span className="quick-stats-dots" />
+                  <a href="#" className="quick-stats-value quick-stats-link">
                     Safet, Nails
                   </a>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-800">Base domain</span>
-                  <span className="text-gray-800">SafetNails</span>
+                <div className="quick-stats-row">
+                  <span className="quick-stats-label">Base domain</span>
+                  <span className="quick-stats-dots" />
+                  <span className="quick-stats-value">SafetNails</span>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-800">TLD extension</span>
-                  <span className="text-gray-800">.com</span>
+                <div className="quick-stats-row">
+                  <span className="quick-stats-label">TLD extension</span>
+                  <span className="quick-stats-dots" />
+                  <span className="quick-stats-value">.com</span>
                 </div>
               </div>
             </div>
@@ -366,4 +394,3 @@ function MainContent({
 }
 
 export default MainContent;
-

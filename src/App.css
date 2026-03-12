@@ -3,6 +3,92 @@
   padding: 0;
 }
 
+/* Cookie Banner - 铺满底部 */
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border-top: 1px solid #d1d9e0;
+  z-index: 9999;
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.cookie-banner-inner {
+  width: 100%;
+  max-width: 100%;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.cookie-banner-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.cookie-banner-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333333;
+  margin: 0 0 8px 0;
+}
+
+.cookie-banner-desc {
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cookie-banner-btns {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.cookie-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cookie-banner-btn-outline {
+  background-color: #ffffff;
+  border: 2px solid #2aa527;
+  color: #2aa527;
+}
+
+.cookie-banner-btn-outline:hover {
+  background-color: #f0fdf0;
+}
+
+.cookie-banner-btn-primary {
+  background-color: #2aa527;
+  border: none;
+  color: #ffffff;
+}
+
+.cookie-banner-btn-primary:hover {
+  background-color: #218838;
+}
+
+.cookie-banner-spacer {
+  height: 100px;
+}
+
 /* 顶部蓝色导航条（源: header.hdv3HeaderDarkBlue / .header-top） */
 .header-bar {
   background-color: #4e73b7;
@@ -23,7 +109,7 @@
 
 .header-logo {
   font-weight: 700;
-  font-size: 23px;
+  font-size: 30px;
   color: #ffffff;
   white-space: nowrap;
   flex-shrink: 0;
@@ -64,6 +150,7 @@
   padding: 1px 6px 1px 35px;
   font-size: 15px;
   width: 220px;
+  color: #000000;
   background: #ffffff;
   box-sizing: border-box;
   border-radius: 0;
@@ -93,7 +180,7 @@
 
 /* 源: .header-tel (style) */
 .header-phone {
-  font-size: 24px;
+  font-size: 15px;
   font-weight: 700;
   color: #ffffff;
   white-space: nowrap;
@@ -134,14 +221,13 @@
   padding: 6px 19px;
   text-decoration: none;
   line-height: normal;
-  color: #545454;
+  color: #000000;
   position: relative;
   display: block;
 }
 
 .top-nav-links a:hover {
   color: #000000;
-  text-decoration: underline;
 }
 
 .top-nav-links a:first-of-type {
@@ -172,7 +258,7 @@
 .top-nav-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 30px;
   color: #999999;
 }
 
@@ -185,8 +271,8 @@
 }
 
 .top-nav-icon {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 }
 
 /* 主体布局（源: .container + .top-container padding-top 40px） */
@@ -224,7 +310,6 @@
 }
 
 .section-border-top {
-  border-top: 1px solid #d2d6da;
   padding-top: 24px;
 }
 
@@ -248,8 +333,9 @@
 }
 
 .testimonial-meta {
-  color: #777777;
-  font-size: 17px;
+  color: #85929e;
+  font-size: 15px;
+  line-height: 1.2;
 }
 
 /* See more testimonials（源: a.see-more font-size 17px） */
@@ -269,14 +355,14 @@
 }
 
 .promise-card-title {
-  font-size: 20px;
+  font-size: 22px;
   color: #333333;
   margin-bottom: 10px;
 }
 
 .promise-card-text {
   color: #333333;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.6;
 }
 
@@ -289,8 +375,9 @@
 }
 
 .faq-item {
-  border: 1px solid #bbbbbb;
-  margin-bottom: 4px;
+  margin-bottom: 16px;
+  background-color: #7a98dd;
+  color: #ffffff;
 }
 
 /* 源: section.faq-section .faq-bi-title a font-size 17px line-height 1.75 */
@@ -298,10 +385,10 @@
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 12px;
-  background-color: #4e73b7;
-  color: #ffffff;
+  justify-content: flex-start;
+  padding: 16px 24px;
+  background-color: transparent;
+  color: inherit;
   border: none;
   cursor: pointer;
   text-align: left;
@@ -309,13 +396,65 @@
   line-height: 1.75;
 }
 
+/* 左侧 +/- 图标 */
+.faq-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 源图里减号略细，这里稍微缩小 */
+.faq-toggle-icon.open {
+  font-size: 22px;
+}
+
 /* 源: .faq-bi-content p font-size 17px line-height 1.75 */
 .faq-answer {
-  padding: 10px 12px;
-  background-color: #ffffff;
+  padding: 16px 24px 20px;
+  padding-left: 59px;
+  background-color: transparent;
   font-size: 17px;
-  color: #444444;
+  color: #ffffff;
   line-height: 1.75;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  max-height: 0;
+  opacity: 0;
+  font-weight: 500;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+.faq-answer-open {
+  max-height: 500px;
+  opacity: 1;
+}
+
+.faq-answer-closed {
+  max-height: 0;
+  opacity: 0!;
+  display: none;
+}
+
+.faq-answer p {
+  margin-bottom: 12px;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer-link {
+  color: #4486de;
+  text-decoration: underline;
+}
+
+.faq-answer-link:hover {
+  color: #5a9ae8;
 }
 
 /* 视频与相关域名/统计区块微调整体文字 */
@@ -362,7 +501,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: 17px;
   cursor: pointer;
 }
 
@@ -374,7 +513,44 @@
   background-color: #f3f6f8;
   border: 1px solid #d2d6da;
   padding: 16px 18px;
-  font-size: 14px;
+  font-size: 17px;
+}
+
+.quick-stats-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quick-stats-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.quick-stats-label {
+  flex-shrink: 0;
+  color: #333333;
+}
+
+.quick-stats-dots {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dashed #999999;
+}
+
+.quick-stats-value {
+  flex-shrink: 0;
+  color: #333333;
+}
+
+.quick-stats-link {
+  color: #4486de;
+  text-decoration: none;
+}
+
+.quick-stats-link:hover {
+  text-decoration: underline;
 }
 
 /* 源: h1.domain-name (style) color #2aa527 font-size 48px font-weight 500 */
@@ -387,7 +563,7 @@
 }
 
 .domain-price-row {
-  font-size: 20px;
+  font-size: 24px;
   margin-bottom: 12px;
 }
 
@@ -412,9 +588,9 @@
 
 .domain-question-row {
   border-top: 1px solid #d2d6da;
-  margin-top: 16px;
-  padding-top: 10px;
-  font-size: 14px;
+  margin-top: 24px;
+  padding-top: 16px;
+  font-size: 17px;
   color: #555555;
 }
 
@@ -440,13 +616,15 @@
 .purchase-card {
   background-color: #f3f6f8;
   border: 1px solid #bbbbbb;
-  padding: 18px 16px;
+  padding: 18px 20px;
+  width: 325px;
+  height: 330px;
+  box-sizing: border-box;
 }
 
 .purchase-card-title {
   color: #2aa527;
   font-size: 20px;
-  margin-bottom: 6px;
 }
 
 .purchase-card-row {
@@ -480,20 +658,21 @@
 
 /* 源: .small-or font-size 13px */
 .purchase-or {
-  font-size: 13px;
+  font-size: 16px;
   color: #333333;
   margin: 4px 0 6px;
 }
 
 .purchase-note {
-  font-size: 13px;
+  font-size: 15px;
   color: #333333;
+  margin-top: 20px;
 }
 
 /* 源: 链接 #4486DE */
 .purchase-link {
   font-size: 17px;
-  color: #4486DE;
+  color: #0166FE;
   text-decoration: none;
 }
 
@@ -533,13 +712,13 @@
 
 .footer-column-title {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 24px;
   margin-bottom: 10px;
 }
 
 .footer-link {
   display: block;
-  font-size: 14px;
+  font-size: 16px;
   color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   margin-bottom: 4px;

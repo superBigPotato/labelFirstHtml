@@ -5,10 +5,7 @@ type HeaderSectionProps = {
   onToggleFavorite: () => void;
 };
 
-function HeaderSection({
-  isFavorite,
-  onToggleFavorite,
-}: HeaderSectionProps) {
+function HeaderSection({ isFavorite, onToggleFavorite }: HeaderSectionProps) {
   return (
     <>
       {/* Header */}
@@ -59,4 +56,3 @@ function HeaderSection({
 }
 
 export default HeaderSection;
-
