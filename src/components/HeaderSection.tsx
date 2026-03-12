@@ -47,7 +47,9 @@ function HeaderSection({ isFavorite, onToggleFavorite }: HeaderSectionProps) {
                 }`}
               />
             </button>
-            <ShoppingCart className="top-nav-icon" />
+            <button type="button" className="top-nav-icon-btn" aria-label="Shopping cart">
+              <ShoppingCart className="top-nav-icon" />
+            </button>
           </div>
         </div>
       </nav>

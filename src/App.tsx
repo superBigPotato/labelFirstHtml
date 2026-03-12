@@ -54,6 +54,7 @@ const App: React.FC = () => {
         onToggleFavorite={() => setIsFavorite(!isFavorite)}
         openFaq={openFaq}
         onToggleFaq={(index) => setOpenFaq(openFaq === index ? null : index)}
+        cookiesAccepted={!showCookieBanner}
       />
 
       <FooterSection />
